@@ -12,9 +12,8 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-import { Navbar } from "@/components/shared/Navbar";
-import { CursorEffect } from "@/components/shared/CursorEffect";
 import { Footer } from "@/components/shared/Footer";
+import { NavbarMountGate } from "@/components/shared/NavbarMountGate";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://sense-xt.vercel.app"),
@@ -80,8 +79,7 @@ export default function RootLayout({
       suppressHydrationWarning
     >
       <body suppressHydrationWarning className="min-h-full flex flex-col bg-[#050505] text-white selection:bg-cyan-500/30">
-        <Navbar />
-        <CursorEffect />
+        <NavbarMountGate />
         <main className="flex-grow">
           {children}
         </main>

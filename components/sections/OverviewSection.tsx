@@ -2,6 +2,13 @@
 
 import { motion } from "framer-motion";
 import { Atom, Layers, Zap } from "lucide-react";
+import dynamic from "next/dynamic";
+
+const MolecularNetworkScene = dynamic(
+  () => import("../3d/MolecularNetwork").then((m) => ({ default: m.MolecularNetworkScene })),
+  { ssr: false }
+);
+
 
 const cards = [
   {
@@ -23,8 +30,11 @@ const cards = [
 
 export function OverviewSection() {
   return (
-    <section id="rnd" className="relative py-24 w-full bg-[#050505]">
-      <div className="max-w-7xl mx-auto px-6 lg:px-8 w-full z-10">
+    <section id="rnd" className="relative py-24 w-full bg-[#050505] overflow-hidden">
+      <MolecularNetworkScene />
+      {/* Darken overlay so text stays readable over the 3D scene */}
+      <div className="absolute inset-0 bg-[#050505]/60 pointer-events-none z-[1]" />
+      <div className="relative max-w-7xl mx-auto px-6 lg:px-8 w-full z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}

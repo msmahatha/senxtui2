@@ -48,11 +48,12 @@ export function CursorEffect() {
       />
       <motion.div
         className="fixed top-0 left-0 w-12 h-12 border border-cyan-500 rounded-full pointer-events-none z-50 mix-blend-screen shadow-[0_0_15px_rgba(0,240,255,0.3)]"
+        style={{ backgroundColor: "rgba(0, 240, 255, 0)" }}
         animate={{
           x: mousePosition.x - 24,
           y: mousePosition.y - 24,
           scale: isHovering ? 1.5 : 1,
-          backgroundColor: isHovering ? "rgba(0, 240, 255, 0.1)" : "transparent",
+          backgroundColor: isHovering ? "rgba(0, 240, 255, 0.1)" : "rgba(0, 240, 255, 0)",
         }}
         transition={{ type: "spring", stiffness: 250, damping: 20, mass: 0.8 }}
       />
